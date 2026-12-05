@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-navy-50 font-sans text-navy-900 antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #c9a227;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 180ms ease-out;
+}
+
+/*
+ * Full-size A4 copy of the cover page (794 x 1123 px at 96 dpi).
+ * It sits off-screen and is used for PDF export and printing,
+ * so the output never depends on the scaled on-screen preview.
+ */
+.print-area {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  width: 794px;
+  height: 1123px;
+  pointer-events: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    left: 0;
+    top: 0;
+    height: 1122px;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

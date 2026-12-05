@@ -35,6 +35,12 @@ npm run preview   # optional: serve the production build locally
 The static site is created in `dist/` and can be hosted anywhere (Netlify, Vercel,
 GitHub Pages, a university server).
 
+## Deploy to Cloudflare Workers
+
+The Wrangler configuration publishes Vite's `dist/` output. In the Cloudflare
+build settings, set the build command to `npm run build` and the deploy command
+to `npx wrangler deploy`.
+
 ## Use the official university logo
 
 The project ships with a simple placeholder logo. To use the real one:

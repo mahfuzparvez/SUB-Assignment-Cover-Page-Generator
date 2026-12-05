@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="96" fill="#0B1F3F"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A227" stroke-width="3"/>
+  <circle cx="100" cy="46" r="6" fill="#C9A227"/>
+  <path d="M100 74 C84 64 62 63 44 69 V121 C62 115 84 116 100 126 C116 116 138 115 156 121 V69 C138 63 116 64 100 74 Z" fill="#C9A227"/>
+  <path d="M100 74 V126" stroke="#0B1F3F" stroke-width="3" fill="none"/>
+  <text x="100" y="162" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" letter-spacing="5" fill="#C9A227">SUB</text>
+</svg>
