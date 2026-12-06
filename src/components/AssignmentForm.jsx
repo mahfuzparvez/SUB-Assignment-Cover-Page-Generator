@@ -1,7 +1,8 @@
 import { BookOpen, RotateCcw } from 'lucide-react';
 import FormCard from './FormCard.jsx';
 import FormField from './FormField.jsx';
-import { DESIGNATION_SUGGESTIONS } from '../config.js';
+import ComboboxField from './ComboboxField.jsx';
+import { DESIGNATION_SUGGESTIONS, TEACHER_DEPARTMENT_OPTIONS } from '../config.js';
 
 export default function AssignmentForm({ values, errors, onChange, onBlur, onReset }) {
   const shared = { onChange, onBlur };
@@ -34,15 +35,17 @@ export default function AssignmentForm({ values, errors, onChange, onBlur, onRes
             placeholder="e.g. Market Analysis of the Telecom Sector"
           />
         </div>
-        <FormField
-          {...shared}
-          name="courseTitle"
-          label="Course title"
-          required
-          value={values.courseTitle}
-          error={errors.courseTitle}
-          placeholder="e.g. Principles of Marketing"
-        />
+        <div className="sm:col-span-2">
+          <FormField
+            {...shared}
+            name="courseTitle"
+            label="Course title"
+            required
+            value={values.courseTitle}
+            error={errors.courseTitle}
+            placeholder="e.g. Principles of Marketing"
+          />
+        </div>
         <FormField
           {...shared}
           name="teacherName"
@@ -52,14 +55,24 @@ export default function AssignmentForm({ values, errors, onChange, onBlur, onRes
           error={errors.teacherName}
           placeholder="e.g. Md. Rahim Uddin"
         />
-        <FormField
+        <ComboboxField
           {...shared}
           name="teacherDesignation"
           label="Teacher's designation"
           value={values.teacherDesignation}
-          placeholder="e.g. Assistant Professor"
-          suggestions={DESIGNATION_SUGGESTIONS}
+          placeholder="Select designation"
+          options={DESIGNATION_SUGGESTIONS}
         />
+        <div className="sm:col-span-2">
+          <ComboboxField
+            {...shared}
+            name="teacherDepartment"
+            label="Teacher's department"
+            value={values.teacherDepartment}
+            placeholder="Select teacher's department"
+            options={TEACHER_DEPARTMENT_OPTIONS}
+          />
+        </div>
         <div className="sm:col-span-2">
           <FormField
             {...shared}

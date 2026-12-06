@@ -1,11 +1,23 @@
 import { forwardRef } from 'react';
+import logo from '../assets/sub-logo.png';
 import { PAGE_HEIGHT, PAGE_WIDTH, UNIVERSITY_NAME } from '../config.js';
 import { formatDate } from '../utils/format.js';
 
-/** One line of text. Empty values show a faint placeholder in the preview and nothing in the PDF. */
-function Line({ value, placeholder, prefix = '', showPlaceholders, className = '' }) {
+/**
+ * One line of text.
+ * - Empty required fields show a faint placeholder in the preview and nothing in the PDF.
+ * - Empty optional fields show nothing in both, so preview and PDF layouts match.
+ */
+function Line({
+  value,
+  placeholder,
+  prefix = '',
+  showPlaceholders,
+  optional = false,
+  className = '',
+}) {
   const text = String(value ?? '').trim();
-  if (!text && !showPlaceholders) return null;
+  if (!text && (!showPlaceholders || optional)) return null;
   return (
     <p className={`break-words ${className} ${text ? '' : 'italic text-slate-300'}`}>
       {text ? `${prefix}${text}` : `${prefix}${placeholder}`}
@@ -46,14 +58,14 @@ const CoverPage = forwardRef(function CoverPage(
         <h1 className="text-[36px] font-bold leading-tight tracking-wide">{UNIVERSITY_NAME}</h1>
 
         <img
-          src="https://i.ibb.co.com/HDfFmXrf/sub-logo-C2-EJe-Du-1-Photoroom.png"
+          src={logo}
           alt="Southern University Bangladesh logo"
           className="mt-6 h-[120px] w-[120px] object-contain"
         />
 
         <div className="mt-8 flex w-full items-center gap-5">
           <span className="h-px flex-1 bg-gold-500" />
-          <h2 className="pl-[0.28em] text-[38px] font-extrabold tracking-[0.28em]">ASSIGNMENT</h2>
+          <h2 className="pl-[0.28em] text-[38px] font-semibold tracking-[0.28em]">ASSIGNMENT</h2>
           <span className="h-px flex-1 bg-gold-500" />
         </div>
 
@@ -64,29 +76,32 @@ const CoverPage = forwardRef(function CoverPage(
           className="mt-7 max-w-[580px] text-[30px] font-semibold italic leading-snug"
         />
 
-        <div className="mt-10 w-full border-y border-gold-500 py-6">
+        <div className="mt-8 w-full border-y border-gold-500 py-8">
           <Label>Course Title</Label>
           <Line
             value={assignment.courseTitle}
             placeholder="Course title"
             showPlaceholders={show}
-            className="mt-1 text-[28px] font-semibold leading-snug"
+            className="mt-3 text-[28px] font-semibold leading-snug"
           />
-          {(semesterSession || show) && (
+
+      
+
+          {semesterSession && (
             <Line
               value={semesterSession}
               placeholder="Semester | Academic session"
               showPlaceholders={show}
+              optional
               className="mt-3 text-[15px] text-navy-700"
             />
           )}
         </div>
 
-        {/* <div className="flex-1" /> */}
 
-        <div className="grid w-full grid-cols-2 gap-10 text-left mt-20">
+        <div className="mt-16 grid w-full grid-cols-2 gap-10 text-left">
           <section>
-            <h3 className="border-b border-gold-500 pb-2 text-[14px] font-bold uppercase tracking-[0.1em] text-gold-700">
+            <h3 className="border-b border-gold-500 pb-2 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-700">
               Submitted To
             </h3>
             <div className="mt-4 space-y-1 text-[16px] leading-snug">
@@ -100,13 +115,20 @@ const CoverPage = forwardRef(function CoverPage(
                 value={assignment.teacherDesignation}
                 placeholder="Designation"
                 showPlaceholders={show}
+                optional
+              />
+              <Line
+                value={assignment.teacherDepartment}
+                placeholder="Department"
+                showPlaceholders={show}
+                optional
               />
               <p>{UNIVERSITY_NAME}</p>
             </div>
           </section>
 
           <section>
-            <h3 className="border-b border-gold-500 pb-2 text-[14px] font-bold uppercase tracking-[0.1em] text-gold-700">
+            <h3 className="border-b border-gold-500 pb-2 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-700">
               Submitted By
             </h3>
             <div className="mt-4 space-y-1 text-[16px] leading-snug">
@@ -132,12 +154,14 @@ const CoverPage = forwardRef(function CoverPage(
                 placeholder="Batch"
                 prefix="Batch: "
                 showPlaceholders={show}
+                optional
               />
               <Line
                 value={personal.section}
                 placeholder="Section"
                 prefix="Section: "
                 showPlaceholders={show}
+                optional
               />
             </div>
           </section>

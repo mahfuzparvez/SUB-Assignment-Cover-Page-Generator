@@ -1,12 +1,15 @@
 import { Download, Loader2 } from 'lucide-react';
 import { UNIVERSITY_NAME } from '../config.js';
+import logo from '../assets/sub-logo.png';
 
 export default function Header({ onDownload, busy }) {
   return (
     <header className="border-b-4 border-gold-500 bg-navy-900 text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
-          <img src="https://i.ibb.co.com/jjLkR11/sub-logo-C2-EJe-Du-1-photoaidcom-cropped.png" alt="" className="h-14 w-14 shrink-0" />
+          
+          <img src="https://i.ibb.co.com/QvvJQhXB/sub-logo.png" alt="Southern University Bangladesh logo" className="h-14 w-14 shrink-0" />
+
           <div className="min-w-0">
             <h1 className="truncate font-serif text-lg font-semibold leading-tight sm:text-2xl">
               Assignment Cover Page Generator

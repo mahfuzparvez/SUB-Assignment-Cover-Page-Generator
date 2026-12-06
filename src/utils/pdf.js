@@ -1,4 +1,4 @@
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { PAGE_HEIGHT, PAGE_WIDTH } from '../config.js';
 
@@ -14,20 +14,14 @@ export async function downloadCoverPdf(element, filename) {
     await document.fonts.ready;
   }
 
-  const canvas = await html2canvas(element, {
-    scale: 3, // ~288 dpi — crisp text
-    useCORS: true,
+  const dataUrl = await toPng(element, {
+    pixelRatio: 3, // crisp text
+    cacheBust: true,
     backgroundColor: '#ffffff',
-    logging: false,
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
-    windowWidth: PAGE_WIDTH,
-    windowHeight: PAGE_HEIGHT,
-    // The export copy lives off-screen; pull it to the origin inside the clone.
-    onclone: (_doc, clonedElement) => {
-      clonedElement.style.left = '0px';
-      clonedElement.style.top = '0px';
-    },
+    // The export copy lives off-screen; pull it to the origin in the clone.
+    style: { left: '0px', top: '0px' },
   });
 
   const pdf = new jsPDF({
@@ -36,6 +30,6 @@ export async function downloadCoverPdf(element, filename) {
     format: 'a4',
     compress: true,
   });
-  pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+  pdf.addImage(dataUrl, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
   pdf.save(filename);
 }

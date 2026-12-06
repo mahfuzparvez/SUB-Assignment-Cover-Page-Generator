@@ -1,7 +1,8 @@
 import { Save, Trash2, User } from 'lucide-react';
 import FormCard from './FormCard.jsx';
 import FormField from './FormField.jsx';
-import { SEMESTER_SUGGESTIONS, getSessionSuggestions } from '../config.js';
+import ComboboxField from './ComboboxField.jsx';
+import { DEPARTMENT_OPTIONS, SEMESTER_SUGGESTIONS, getSessionSuggestions } from '../config.js';
 
 export default function StudentInfoForm({ values, errors, onChange, onBlur, onClear }) {
   const shared = { onChange, onBlur };
@@ -9,7 +10,7 @@ export default function StudentInfoForm({ values, errors, onChange, onBlur, onCl
   return (
     <FormCard
       icon={User}
-      title="Your details"
+      title="Student Details"
       description="Saved on this device, so you only type them once."
       badge={
         <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-gold-100 px-2.5 py-1 text-xs font-semibold text-gold-700 sm:inline-flex">
@@ -20,14 +21,15 @@ export default function StudentInfoForm({ values, errors, onChange, onBlur, onCl
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <FormField
+          <ComboboxField
             {...shared}
             name="department"
             label="Department name"
             required
             value={values.department}
             error={errors.department}
-            placeholder="Department of Business Administration"
+            placeholder="Select your program"
+            options={DEPARTMENT_OPTIONS}
           />
         </div>
         <div className="sm:col-span-2">
@@ -64,22 +66,22 @@ export default function StudentInfoForm({ values, errors, onChange, onBlur, onCl
           value={values.section}
           placeholder="e.g. A"
         />
-        <FormField
+        <ComboboxField
           {...shared}
           name="semester"
           label="Semester"
           value={values.semester}
-          placeholder="e.g. 5th Semester"
-          suggestions={SEMESTER_SUGGESTIONS}
+          placeholder="Select semester"
+          options={SEMESTER_SUGGESTIONS}
         />
         <div className="sm:col-span-2">
-          <FormField
+          <ComboboxField
             {...shared}
             name="academicSession"
             label="Academic session"
             value={values.academicSession}
-            placeholder="Select or type, e.g. Fall 2026"
-            suggestions={getSessionSuggestions()}
+            placeholder="Select session"
+            options={getSessionSuggestions()}
           />
         </div>
       </div>
