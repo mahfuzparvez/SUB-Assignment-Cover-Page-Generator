@@ -8,7 +8,7 @@ export default function Header({ onDownload, busy }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           
-          <img src="https://i.ibb.co.com/QvvJQhXB/sub-logo.png" alt="Southern University Bangladesh logo" className="h-14 w-14 shrink-0" />
+          <img src={logo} alt="Southern University Bangladesh logo" className="h-14 w-14 shrink-0" />
 
           <div className="min-w-0">
             <h1 className="truncate font-serif text-lg font-semibold leading-tight sm:text-2xl">

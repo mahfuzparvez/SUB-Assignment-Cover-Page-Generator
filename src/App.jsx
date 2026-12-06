@@ -18,7 +18,6 @@ import {
 } from './config.js';
 import { validate } from './utils/validation.js';
 import { buildFilename } from './utils/format.js';
-import { downloadCoverPdf } from './utils/pdf.js';
 
 export default function App() {
   const [personal, setPersonal] = useLocalStorage(STORAGE_KEY, DEFAULT_PERSONAL);
@@ -92,6 +91,7 @@ export default function App() {
     const filename = buildFilename(personal, assignment);
     setBusy(true);
     try {
+      const { downloadCoverPdf } = await import('./utils/pdf.js');
       await downloadCoverPdf(exportRef.current, filename);
       push('success', `Downloaded ${filename}`);
     } catch (error) {

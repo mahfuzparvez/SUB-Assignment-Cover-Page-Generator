@@ -4,7 +4,7 @@ A browser-only tool that helps Southern University Bangladesh students create a
 professional A4 assignment cover page and download it as a PDF.
 
 - React 18 + Vite, Tailwind CSS 3, Lucide React icons
-- jsPDF + html2canvas for client-side PDF export (no backend, no database, no paid APIs)
+- jsPDF + html-to-image for client-side PDF export (no backend, no database, no paid APIs)
 - Personal details are saved in the browser's LocalStorage; assignment details are not
 
 ## Requirements
@@ -81,7 +81,7 @@ sub-cover-page-generator/
       useLocalStorage.js
       useToasts.js
     utils/
-      pdf.js                   html2canvas + jsPDF export
+      pdf.js                   html-to-image + jsPDF export
       validation.js
       format.js                date format and PDF filename
 ```
@@ -93,6 +93,6 @@ sub-cover-page-generator/
   captured at 3x resolution for sharp text.
 - File names look like `Assignment_Cover_StudentName_CourseTitle.pdf`.
 - Required fields: department, student name, student ID, assignment title, course
-  title, course code, teacher's name and submission date. Download and Print check
+  title, teacher's name and submission date. Download and Print check
   them and highlight what is missing.
 - Print uses the browser print dialog with an A4, zero-margin layout.
