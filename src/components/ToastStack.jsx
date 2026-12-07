@@ -17,7 +17,7 @@ export default function ToastStack({ toasts, onDismiss }) {
           <div
             key={toast.id}
             role="status"
-            className="toast-enter pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border border-navy-100 bg-white px-4 py-3 shadow-sheet"
+            className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border border-navy-100 bg-white px-4 py-3 shadow-sheet"
           >
             <Icon size={18} className={`mt-0.5 shrink-0 ${accent}`} aria-hidden="true" />
             <p className="flex-1 text-sm font-medium text-navy-900">{toast.message}</p>

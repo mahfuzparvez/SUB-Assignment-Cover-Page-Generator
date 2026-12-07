@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -41,18 +41,6 @@ export default function App() {
     return result;
   }, [errors, touched, attempted]);
 
-  // Toast after the student stops typing in their saved details.
-  const lastSavedSnapshot = useRef(JSON.stringify(personal));
-  useEffect(() => {
-    const snapshot = JSON.stringify(personal);
-    if (snapshot === lastSavedSnapshot.current) return undefined;
-    const timer = setTimeout(() => {
-      lastSavedSnapshot.current = snapshot;
-      push('success', 'Your details are saved on this device.');
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [personal, push]);
-
   const handlePersonalChange = (name, value) =>
     setPersonal((current) => ({ ...current, [name]: value }));
   const handleAssignmentChange = (name, value) =>
@@ -67,7 +55,6 @@ export default function App() {
   };
 
   const handleClearSaved = () => {
-    lastSavedSnapshot.current = JSON.stringify(DEFAULT_PERSONAL);
     setPersonal({ ...DEFAULT_PERSONAL });
     setConfirmClear(false);
     push('success', 'Saved information cleared.');
