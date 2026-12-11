@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import logo from '../assets/sub-logo.png';
+import logo from '../assets/sub-logo.png?inline';
 import { PAGE_HEIGHT, PAGE_WIDTH, UNIVERSITY_NAME } from '../config.js';
 import { formatDate } from '../utils/format.js';
 
@@ -60,8 +60,17 @@ const CoverPage = forwardRef(function CoverPage(
         <img
           src={logo}
           alt="Southern University Bangladesh logo"
+          width={120}
+          height={120}
+          loading="eager"
+          decoding="sync"
           className="mt-6 h-[120px] w-[120px] object-contain"
         />
+        {/* <img
+          src={logo}
+          alt="Southern University Bangladesh logo"
+          className="mt-6 h-[120px] w-[120px] object-contain"
+        /> */}
 
         <div className="mt-8 flex w-full items-center gap-5">
           <span className="h-px flex-1 bg-gold-500" />

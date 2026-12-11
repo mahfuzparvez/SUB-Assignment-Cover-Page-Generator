@@ -1,6 +1,33 @@
-import { toPng } from 'html-to-image';
-import { jsPDF } from 'jspdf';
 import { PAGE_HEIGHT, PAGE_WIDTH } from '../config.js';
+
+/** Waits until every <img> inside the element is fully loaded and decoded. */
+async function waitForImages(root) {
+  const images = Array.from(root.querySelectorAll('img'));
+  await Promise.all(
+    images.map(async (img) => {
+      try {
+        if (img.decode) {
+          await img.decode();
+        } else if (!img.complete) {
+          await new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve;
+          });
+        }
+      } catch {
+        // If decoding fails we still try to render the rest of the page.
+      }
+    })
+  );
+}
+
+const isIOSWebKit = () => {
+  const ua = navigator.userAgent;
+  const isIOS =
+    /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isDesktopSafari = /Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua);
+  return isIOS || isDesktopSafari;
+};
 
 /**
  * Renders the full-size A4 cover element to a sharp, single-page A4 PDF
@@ -9,20 +36,39 @@ import { PAGE_HEIGHT, PAGE_WIDTH } from '../config.js';
 export async function downloadCoverPdf(element, filename) {
   if (!element) throw new Error('Cover page is not ready yet.');
 
-  // Make sure web fonts are loaded so the PDF matches the preview.
+  // Load the heavy libraries only when the student actually downloads.
+  const [{ toPng }, { jsPDF }] = await Promise.all([
+    import('html-to-image'),
+    import('jspdf'),
+  ]);
+
+  // Fonts and the logo must be ready before taking the picture.
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
   }
+  await waitForImages(element);
 
-  const dataUrl = await toPng(element, {
-    pixelRatio: 3, // crisp text
-    cacheBust: true,
+  const webkit = isIOSWebKit();
+
+  const options = {
+    pixelRatio: webkit ? 2 : 3, // 2x keeps iPhone memory safe and is still sharp
+    cacheBust: false, // the logo is embedded, no network request needed
     backgroundColor: '#ffffff',
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
     // The export copy lives off-screen; pull it to the origin in the clone.
     style: { left: '0px', top: '0px' },
-  });
+  };
+
+  // WebKit (every browser on iPhone) often skips images on the first renders.
+  // Throwaway renders let it load them; the last one is the real picture.
+  if (webkit) {
+    await toPng(element, options);
+    await toPng(element, options);
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+
+  const dataUrl = await toPng(element, options);
 
   const pdf = new jsPDF({
     orientation: 'portrait',
