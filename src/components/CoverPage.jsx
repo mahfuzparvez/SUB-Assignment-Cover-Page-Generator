@@ -66,11 +66,6 @@ const CoverPage = forwardRef(function CoverPage(
           decoding="sync"
           className="mt-6 h-[120px] w-[120px] object-contain"
         />
-        {/* <img
-          src={logo}
-          alt="Southern University Bangladesh logo"
-          className="mt-6 h-[120px] w-[120px] object-contain"
-        /> */}
 
         <div className="mt-8 flex w-full items-center gap-5">
           <span className="h-px flex-1 bg-gold-500" />

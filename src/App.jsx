@@ -10,6 +10,7 @@ import ToastStack from './components/ToastStack.jsx';
 import ConfirmDialog from './components/ConfirmDialog.jsx';
 import { useLocalStorage } from './hooks/useLocalStorage.js';
 import { useToasts } from './hooks/useToasts.js';
+import AboutSection from './components/AboutSection.jsx';
 import {
   DEFAULT_PERSONAL,
   REQUIRED_FIELDS,
@@ -135,7 +136,7 @@ export default function App() {
             </div>
           </div>
         </main>
-
+        <AboutSection />
         <Footer />
       </div>
 
