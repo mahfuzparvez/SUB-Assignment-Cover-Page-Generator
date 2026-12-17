@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Download, Loader2 } from 'lucide-react';
+import { Download, Loader2, MessageCircle } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import StudentInfoForm from './components/StudentInfoForm.jsx';
@@ -26,6 +26,7 @@ export default function App() {
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [busyAction, setBusyAction] = useState(null);
   const [confirmClear, setConfirmClear] = useState(false);
 
   const exportRef = useRef(null);
@@ -78,6 +79,7 @@ export default function App() {
     if (busy || !ensureValid()) return;
     const filename = buildFilename(personal, assignment);
     setBusy(true);
+    setBusyAction('download');
     try {
       const { downloadCoverPdf } = await import('./utils/pdf.js');
       await downloadCoverPdf(exportRef.current, filename);
@@ -87,6 +89,29 @@ export default function App() {
       push('error', 'Could not create the PDF. Please try again.');
     } finally {
       setBusy(false);
+      setBusyAction(null);
+    }
+  };
+
+  const handleShare = async () => {
+    if (busy || !ensureValid()) return;
+    const filename = buildFilename(personal, assignment);
+    setBusy(true);
+    setBusyAction('share');
+    try {
+      const { shareCoverPdf } = await import('./utils/pdf.js');
+      const result = await shareCoverPdf(exportRef.current, filename);
+      if (result === 'shared') {
+        push('success', 'PDF shared successfully.');
+      } else if (result === 'downloaded') {
+        push('success', 'File sharing is unavailable here. The PDF was downloaded instead.');
+      }
+    } catch (error) {
+      console.error(error);
+      push('error', 'Could not share the PDF. Please try Download PDF instead.');
+    } finally {
+      setBusy(false);
+      setBusyAction(null);
     }
   };
 
@@ -128,6 +153,19 @@ export default function App() {
                   <Download size={19} aria-hidden="true" />
                 )}
                 {busy ? 'Creating PDF...' : 'Download PDF'}
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                disabled={busy}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-green-600 bg-white px-5 py-3.5 text-base font-bold text-green-700 shadow-card transition hover:bg-green-50 disabled:cursor-wait disabled:opacity-70"
+              >
+                {busyAction === 'share' ? (
+                  <Loader2 size={19} className="animate-spin" aria-hidden="true" />
+                ) : (
+                  <MessageCircle size={19} aria-hidden="true" />
+                )}
+                {busyAction === 'share' ? 'Preparing PDF...' : 'Share PDF on WhatsApp'}
               </button>
             </div>
 
